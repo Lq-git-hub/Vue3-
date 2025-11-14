@@ -16,6 +16,7 @@ onMounted(async () => {
     <LayoutFixed />
     <LayoutNav />
     <LayoutHeader />
+    <!-- <RouterView :key="$route.fullPath" /> -->
     <RouterView />
     <LayoutFooter />
   </div>

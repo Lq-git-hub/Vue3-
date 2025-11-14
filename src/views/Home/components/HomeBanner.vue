@@ -6,8 +6,9 @@ import { onMounted, ref } from 'vue'
 const bannerList = ref([])
 // 获取轮播图数据
 const getBanner = async () => {
-  const res = await getBannerAPI()
+  const res = await getBannerAPI('1')
   bannerList.value = res.result
+  console.log(bannerList.value)
 }
 onMounted(() => getBanner())
 </script>

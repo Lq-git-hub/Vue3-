@@ -1,20 +1,15 @@
 <script setup>
-import { onMounted, ref } from 'vue'
-import { getCategoryAPI } from '@/api/category'
-import { useRoute } from 'vue-router'
-const route = useRoute()
+// 引入组件
+import GoodsItem from '@/views/Home/components/GoodsItem.vue'
+// 引入轮播图
+import { useBanner } from '@/views/Category/composables/useBanner'
+// 引入分类数据
+import { useCategory } from '@/views/Category/composables/useCategory'
 
-const categoryData = ref({})
-const getCategory =async ()=>{
-  // 1.获取路由参数中的id
-  const id = route.params.id
-  // 2.根据id调用接口获取分类数据
-  const res = await getCategoryAPI(id)
-  console.log(res)
-  categoryData.value = res.result
-}
-
-onMounted(()=>{getCategory()})
+// 分类数据
+const { categoryData } = useCategory()
+// 轮播图
+const { bannerList } = useBanner()
 
 </script>
 
@@ -28,12 +23,49 @@ onMounted(()=>{getCategory()})
           <el-breadcrumb-item>{{ categoryData.name }}</el-breadcrumb-item>
         </el-breadcrumb>
       </div>
+      <!-- 轮播图 -->
+      <div class="banner-container">
+        <el-carousel height="500px">
+          <el-carousel-item v-for="item in bannerList" :key="item.id">
+            <img :src="item.imgUrl" alt="">
+          </el-carousel-item>
+        </el-carousel>
+      </div>
+      <div class="sub-list">
+        <h3>全部分类</h3>
+        <ul>
+          <li v-for="i in categoryData.children" :key="i.id">
+            <RouterLink to="/">
+              <img :src="i.picture" />
+              <p>{{ i.name }}</p>
+            </RouterLink>
+          </li>
+        </ul>
+      </div>
+      <div class="ref-goods" v-for="item in categoryData.children" :key="item.id">
+        <div class="head">
+          <h3>- {{ item.name }}-</h3>
+        </div>
+        <div class="body">
+          <GoodsItem v-for="good in item.goods" :goods="good" :key="good.id" />
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 
 <style scoped lang="scss">
+.banner-container {
+  width: 1240px;
+  height: 500px;
+  margin: 0 auto;
+
+  img {
+    width: 100%;
+    height: 500px;
+  }
+}
 .top-category {
   h3 {
     font-size: 28px;

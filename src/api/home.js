@@ -1,9 +1,13 @@
 import httpInstance from '@/utils/http'
 
 // 轮播图数据
-export function getBannerAPI() {
+export function getBannerAPI(distributionSite) {
   return httpInstance({
-    url: '/home/banner'
+    url: '/home/banner',
+    // 参数
+    params: {
+      distributionSite
+    }
   })
 }
 
