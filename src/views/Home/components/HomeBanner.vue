@@ -8,7 +8,6 @@ const bannerList = ref([])
 const getBanner = async () => {
   const res = await getBannerAPI('1')
   bannerList.value = res.result
-  console.log(bannerList.value)
 }
 onMounted(() => getBanner())
 </script>

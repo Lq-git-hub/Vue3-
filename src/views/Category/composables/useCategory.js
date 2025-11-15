@@ -13,7 +13,6 @@ export function useCategory() {
     // 1.获取路由参数中的id
     // 2.根据id调用接口获取分类数据
     const res = await getCategoryAPI(id)
-    console.log(res)
     categoryData.value = res.result
   }
   onMounted(() => { getCategory() })

@@ -7,7 +7,6 @@ export function useBanner() {
   const getBanner = async () => {
     const res = await getBannerAPI('2')
     bannerList.value = res.result
-    console.log(bannerList.value)
   }
   onMounted(() => getBanner())
   return {
