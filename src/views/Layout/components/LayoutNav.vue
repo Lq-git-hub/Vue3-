@@ -5,6 +5,12 @@ const useStore = useUserStore()
 import { useRouter } from 'vue-router'
 const router = useRouter()
 
+// 退出登录,清空userInfo
+const logout = () => {
+  useStore.logout()
+  // 跳转登录页面
+  router.push('/login')
+}
 </script>
 
 <template>
@@ -14,9 +20,9 @@ const router = useRouter()
         <template v-if="useStore.userInfo.token">
           <li><a href="javascript:;"><i class="iconfont icon-user"></i>{{useStore.userInfo.account}}</a></li>
           <li>
-            <el-popconfirm title="确认退出吗?" confirm-button-text="确认" cancel-button-text="取消">
+            <el-popconfirm @confirm="logout" title="确认退出吗?" confirm-button-text="确认" cancel-button-text="取消">
               <template #reference>
-                <a href="javascript:;" @click="useStore.logout">退出登录</a>
+                <a href="javascript:;">退出登录</a>
               </template>
             </el-popconfirm>
           </li>

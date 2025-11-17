@@ -2,6 +2,7 @@ import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
 import { useUserStore } from '@/stores/user'
+import router from '@/router'
 
 const httpInstance = axios.create({
   baseURL: 'http://pcapi-xiaotuxian-front-devtest.itheima.net',
@@ -22,6 +23,13 @@ httpInstance.interceptors.request.use(config => {
 httpInstance.interceptors.response.use(res => res.data, e => {
   // 处理响应失败
   ElMessage({ type: 'error', message: e.response.data.message || '请求失败' })
+  // 处理401错误
+  if (e.response.status === 401) {
+    // 清空token
+    useUserStore().userInfo.token = ''
+    // 跳转到登录页
+    router.push('/login')
+  }
   return Promise.reject(e)
 })
 
