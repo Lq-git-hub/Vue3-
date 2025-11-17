@@ -10,10 +10,14 @@ import '@/styles/common.scss'
 import { lazyPlugin } from '@/directives'
 // 引入组件插件
 import { componentPlugin } from '@/components'
+// 引入pinia插件
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
+const pinia = createPinia()
+pinia.use(piniaPluginPersistedstate)
 
 const app = createApp(App)
 
-app.use(createPinia())
+app.use(pinia)
 app.use(router)
 // 安装懒加载插件
 app.use(lazyPlugin)
