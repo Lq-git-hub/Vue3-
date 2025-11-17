@@ -1,6 +1,8 @@
 <script setup>
 import DetailHot from '@/views/Detail/components/DetailHot.vue'
-import ImageViews from '@/components/ImageViews.vue'
+// 下面两个组件已经全局注册
+// import ImageViews from '@/components/ImageViews/index.vue'
+// import DetailSku from '@/components/XtxSku/index.vue'
 import {getDetail} from '@/api/detail'
 import { onMounted,ref } from 'vue'
 import {useRoute} from 'vue-router'
@@ -12,6 +14,12 @@ const getGoods =async ()=>{
   goods.value = res.result
 }
 onMounted(()=>{getGoods()})
+// 监听sku变化
+const skuChange = (sku) => {
+  console.log(sku)
+  // 1.更新当前选中的sku
+  // goods.value.sku = sku
+}
 </script>
 
 <template>
@@ -33,7 +41,7 @@ onMounted(()=>{getGoods()})
           <div class="goods-info">
             <div class="media">
               <!-- 图片预览区 -->
-              <ImageViews></ImageViews>
+              <XtxImageView :imageList="goods.mainPictures"></XtxImageView>
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
@@ -82,7 +90,7 @@ onMounted(()=>{getGoods()})
                 </dl>
               </div>
               <!-- sku组件 -->
-
+              <XtxSku :goods="goods" @change="skuChange"></XtxSku>
               <!-- 数据组件 -->
 
               <!-- 按钮组件 -->

@@ -8,6 +8,8 @@ import '@/styles/common.scss'
 
 // 引入懒加载插件
 import { lazyPlugin } from '@/directives'
+// 引入组件插件
+import { componentPlugin } from '@/components'
 
 const app = createApp(App)
 
@@ -15,6 +17,8 @@ app.use(createPinia())
 app.use(router)
 // 安装懒加载插件
 app.use(lazyPlugin)
+// 安装组件插件
+app.use(componentPlugin)
 
 app.mount('#app')
 
