@@ -16,6 +16,13 @@ export const useCartStore = defineStore('cart', () => {
       cartList.value.push(goods)
     }
   }
+  // 购物车商品选中状态
+  const singleCheck = (skuId, selected) => {
+    const item = cartList.value.find((item) => { return item.skuId === skuId })
+    if (item) {
+      item.selected = selected
+    }
+  }
   // 删除购物车商品
   const delCart = (skuId) => {
     cartList.value = cartList.value.filter((item) => { return item.skuId !== skuId })
@@ -26,7 +33,8 @@ export const useCartStore = defineStore('cart', () => {
     cartList,
     addCart,
     delCart,
-    cartCount
+    cartCount,
+    singleCheck
   }
 }, {
   persist: true,

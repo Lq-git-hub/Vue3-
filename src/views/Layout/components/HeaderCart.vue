@@ -34,7 +34,7 @@ const cartStore = useCartStore()
           <p>共 {{ cartStore.cartCount }} 件商品</p>
           <p>&yen; {{ cartStore.cartList.reduce((pre, cur) => pre + cur.price * cur.count, 0) }}</p>
         </div>
-        <el-button size="large" type="primary" >去购物车结算</el-button>
+        <el-button @click="$router.push('/cartList')" size="large" type="primary" >去购物车结算</el-button>
       </div>
     </div>
 </div>
