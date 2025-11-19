@@ -27,7 +27,7 @@ const logout = () => {
             </el-popconfirm>
           </li>
           <li><a href="javascript:;" @click="router.push('/member/order')">我的订单</a></li>
-          <li><a href="javascript:;" @click="router.push('/member/user')">会员中心</a></li>
+          <li><a href="javascript:;" @click="router.push('/member')">会员中心</a></li>
         </template>
         <template v-else>
           <!-- 登陆跳转到登录页 -->
