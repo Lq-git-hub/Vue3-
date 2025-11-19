@@ -1,15 +1,17 @@
 <script setup>
 import { onMounted, ref } from 'vue'
+import { createOrderAPI, getCheckoutInfoAPI } from '@/api/checkout'
+import { useRouter } from 'vue-router'
+const router = useRouter()
 
 const checkInfo = ref({})  // 订单对象
 const curAddress = ref({})  // 地址对象
 
-import { getCheckoutInfoAPI } from '@/api/checkout'
 const getCheckoutInfo = async () => {
   const res = await getCheckoutInfoAPI()
   console.log(res)
   checkInfo.value = res.result
-  const item = checkInfo.value.userAddresses.find(item=>item.isDefault===0) || {}
+  const item = checkInfo.value.userAddresses.find(item=>item.isDefault===0)
   curAddress.value = item
 }
 
@@ -34,6 +36,30 @@ const cancel = () => {
   showdialog.value = false
 }
 
+// 提交订单
+const submitOrder = async () => {
+  const res = await createOrderAPI({
+    deliveryTimeType: 1,
+    payType: 1,
+    payChannel: 1,
+    buyerMessage: '',
+    goods: checkInfo.value.goods.map(item => {
+      return {
+        skuId: item.skuId,
+        count: item.count
+      }
+    }),
+    addressId: curAddress.value.id
+  })
+  const orderId = res.result.id
+  console.log(orderId)
+  router.push({
+    path: '/pay',
+    query: {
+      id: orderId
+    }
+  })
+}
 onMounted(() => {
   getCheckoutInfo()
 })
@@ -131,7 +157,7 @@ onMounted(() => {
         </div>
         <!-- 提交订单 -->
         <div class="submit">
-          <el-button type="primary" size="large" >提交订单</el-button>
+          <el-button @click="submitOrder" type="primary" size="large" >提交订单</el-button>
         </div>
       </div>
     </div>

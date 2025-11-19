@@ -7,7 +7,11 @@ import subCategory from '@/views/subCategory/index.vue'
 import detail from '@/views/Detail/index.vue'
 import CartList from '@/views/CartList/index.vue'
 import checkout from '@/views/Checkout/index.vue'
-
+import Pay from '@/views/Pay/index.vue'
+import Payback from '@/views/Pay/payback.vue'
+import Member from '@/views/Member/index.vue'
+import userOrder from '@/views/Member/components/userOrder.vue'
+import userInfo from '@/views/Member/components/userInfo.vue'
 
 
 const router = createRouter({
@@ -40,6 +44,28 @@ const router = createRouter({
         {
           path: 'checkout',
           component: checkout
+        },
+        {
+          path: 'pay',
+          component: Pay
+        },
+        {
+          path: 'paycallback',
+          component: Payback
+        },
+        {
+          path: 'member',
+          component: Member,
+          children: [
+            {
+              path: 'user',
+              component: userInfo
+            },
+            {
+              path: 'order',
+              component: userOrder
+            }
+          ]
         }
       ]
     },
