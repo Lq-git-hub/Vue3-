@@ -3,7 +3,7 @@ import {ref} from 'vue'
 import {ElMessage} from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
 import router from '@/router'
-import {useUserStore} from '@/stores/user'
+import {useUserStore} from '@/stores/userStore'
 const userStore = useUserStore()
 
 
@@ -36,19 +36,44 @@ const rules = {
   ]
 }
 // 整个表单的提交校验
-const loginSubmit = async ()=>{
-  await loginFormRef.value.validate(async (valid)=>{
-  if (valid) {
-    ElMessage({ type: 'success', message: '登录成功' })
+// const loginSubmit = async ()=>{
+//   await loginFormRef.value.validate( async (valid)=>{
+//   if (valid) {
+//     ElMessage({ type: 'success', message: '登录成功' })
+//     // 调用登录接口
+//     // 登录成功后,将用户信息存储到user中
+//     await userStore.getUserInfo(loginForm.value)
+//     // 登录成功后,跳转到首页
+//     router.replace('/')
+//   } else {
+//     console.log('校验不通过')
+//   }
+// })
+// }
+const loginSubmit = async () => {
+  try {
+    // 直接调用 validate，它本身返回 Promise
+    await loginFormRef.value.validate()
+    
+    ElMessage({
+      type: 'success',
+      message: '登录成功'
+    })
+    
     // 调用登录接口
-    // 登录成功后,将用户信息存储到user中
     await userStore.getUserInfo(loginForm.value)
-    // 登录成功后,跳转到首页
+    
+    // 登录成功后，跳转到首页
     router.replace('/')
-  } else {
-    console.log('校验不通过')
+    
+  } catch (error) {
+    // validate 失败会进入 catch
+    console.log('校验不通过或登录失败:', error)
+    ElMessage({
+      type: 'error',
+      message: '校验不通过或登录失败'
+    })
   }
-})
 }
 
 </script>

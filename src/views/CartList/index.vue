@@ -1,14 +1,14 @@
 <script setup>
-import { ref } from 'vue'
+// import { ref } from 'vue'
 import { useCartStore } from '@/stores/cartStore'
 const cartStore = useCartStore()
-
-const cartList = ref(cartStore.cartList)
-
+// 购物车商品列表
+// const cartList = ref(cartStore.cartList)
+// 删除购物车商品
 const delCart = (skuId) => {
   cartStore.delCart(skuId)
 }
-
+// 购物车商品选中状态,单选
 const singleCheck = (i,selected) => {
   cartStore.singleCheck(i.skuId,selected) 
   console.log(i,selected)
@@ -23,11 +23,7 @@ const singleCheck = (i,selected) => {
           <thead>
             <tr>
               <th width="120">
-                <el-checkbox :model-value="cartStore.cartList.every((item) => item.selected)"
-                 @change="(selected) => {cartStore.cartList.forEach((item) => {
-                    cartStore.singleCheck(item, selected)
-                  })
-                }" />
+                <el-checkbox :model-value="cartStore.isAll" @change="cartStore.allCheck" />
               </th>
               <th width="400">商品信息</th>
               <th width="220">单价</th>
@@ -38,7 +34,7 @@ const singleCheck = (i,selected) => {
           </thead>
           <!-- 商品列表 -->
           <tbody>
-            <tr v-for="i in cartList" :key="i.id">
+            <tr v-for="i in cartStore.cartList" :key="i.skuId">
               <td>
                 <el-checkbox :model-value="i.selected" @change="(selected)=>singleCheck(i,selected)" />
               </td>
@@ -71,7 +67,7 @@ const singleCheck = (i,selected) => {
                 </p>
               </td>
             </tr>
-            <tr v-if="cartList.length === 0">
+            <tr v-if="cartStore.cartList.length === 0">
               <td colspan="6">
                 <div class="cart-none">
                   <el-empty description="购物车列表为空">
@@ -87,8 +83,8 @@ const singleCheck = (i,selected) => {
       <!-- 操作栏 -->
       <div class="action">
         <div class="batch">
-          共 10 件商品，已选择 2 件，商品合计：
-          <span class="red">¥ 200.00 </span>
+          共 {{ cartStore.cartCount }} 件商品，已选择 {{ cartStore.selectedCount }} 件，商品合计：
+          <span class="red">¥ {{ cartStore.selectedPrice.toFixed(2) }}</span>
         </div>
         <div class="total">
           <el-button size="large" type="primary" >下单结算</el-button>
